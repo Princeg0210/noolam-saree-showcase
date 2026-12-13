@@ -215,16 +215,27 @@
   let lookIndex = 0;
   const lookItems = $$('.look-item', track);
 
-  function lookStep() {
-    const first = lookItems[0];
-    if (!first) return 300;
-    const w = first.getBoundingClientRect().width;
-    return w;
+  function centreOf(el) {
+    const r = el.getBoundingClientRect();
+    return r.left + r.width / 2;
   }
   function setLook(i, smooth = true) {
     lookIndex = Math.max(0, Math.min(LOOKS.length - 1, i));
-    track.scrollTo({ left: lookIndex * lookStep(), behavior: smooth ? 'smooth' : 'auto' });
+    const el = lookItems[lookIndex];
+    if (el) {
+      const mid = track.getBoundingClientRect().left + track.clientWidth / 2;
+      track.scrollTo({ left: track.scrollLeft + (centreOf(el) - mid), behavior: smooth ? 'smooth' : 'auto' });
+    }
     paintLook();
+  }
+  function syncCentre() {
+    const mid = track.getBoundingClientRect().left + track.clientWidth / 2;
+    let best = 0, bd = Infinity;
+    lookItems.forEach((el, i) => {
+      const d = Math.abs(centreOf(el) - mid);
+      if (d < bd) { bd = d; best = i; }
+    });
+    if (best !== lookIndex) { lookIndex = best; paintLook(); }
   }
   function paintLook() {
     lookItems.forEach((el, i) => el.classList.toggle('is-center', i === lookIndex));
@@ -282,13 +293,11 @@
     syncHearts();
   }
 
+  let scrollTick = false;
   track.addEventListener('scroll', () => {
-    const step = lookStep();
-    const i = Math.round(track.scrollLeft / step);
-    if (i !== lookIndex && i >= 0 && i < LOOKS.length) {
-      lookIndex = i;
-      paintLook();
-    }
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(() => { scrollTick = false; syncCentre(); });
   }, { passive: true });
 
   $('#lookPrev').addEventListener('click', () => setLook(lookIndex - 1));
@@ -309,7 +318,7 @@
     if (!dragging) return;
     dragging = false;
     track.classList.remove('dragging');
-    setLook(Math.round(track.scrollLeft / lookStep()));
+    syncCentre();
   });
   track.addEventListener('pointercancel', () => { dragging = false; track.classList.remove('dragging'); });
   lookItems.forEach((el, i) => el.addEventListener('click', () => setLook(i)));
