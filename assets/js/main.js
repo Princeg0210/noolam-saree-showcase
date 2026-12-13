@@ -7,6 +7,26 @@
   const inr = n => '₹' + Number(n).toLocaleString('en-IN');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------------- hero opening sequence ----------------
+     The curtain timeline starts only once its image is decoded, so a slow
+     connection can never skip past the first shot. */
+  (() => {
+    const hero = $('.hero');
+    if (!hero) return;
+    const img = $('.hero-shot.curtain img', hero);
+    let settled = false;
+    const play = () => { if (settled) return; settled = true; hero.classList.add('is-play'); };
+    const skip = () => { if (settled) return; settled = true; hero.classList.add('is-fallback'); };
+    if (!img) { skip(); return; }
+    const decodeThenPlay = () => { if (img.decode) img.decode().then(play, play); else play(); };
+    if (img.complete && img.naturalWidth) decodeThenPlay();
+    else {
+      img.addEventListener('load', decodeThenPlay, { once: true });
+      img.addEventListener('error', skip, { once: true });
+      setTimeout(() => { if (settled) return; (img.complete && img.naturalWidth) ? decodeThenPlay() : skip(); }, 2500);
+    }
+  })();
+
   /* ---------------- state ---------------- */
   const store = {
     bag: load('noolam.bag', []),
@@ -238,7 +258,11 @@
     if (best !== lookIndex) { lookIndex = best; paintLook(); }
   }
   function paintLook() {
-    lookItems.forEach((el, i) => el.classList.toggle('is-center', i === lookIndex));
+    lookItems.forEach((el, i) => {
+      el.classList.toggle('is-center', i === lookIndex);
+      el.style.setProperty('--i', i);
+      el.style.setProperty('--ex', (i < lookIndex ? -26 : 26) + 'px');
+    });
     const l = LOOKS[lookIndex];
     $('#lookCounter').textContent = `${lookIndex + 1} of ${LOOKS.length} · ${l.name}`;
     renderPieces(l);
@@ -658,7 +682,7 @@
     bCards.forEach((card, i) => {
       const o = i - bridalIndex;
       const a = Math.abs(o);
-      card.style.transform = `translateX(${o * 170}px) rotateY(${-o * 15}deg) translateY(${a * 22}px) scale(${1 - a * 0.055})`;
+      card.style.transform = `translateX(${o * 170}px) rotateY(${-o * 15}deg) translateY(${a * 22}px) translateY(var(--py,0px)) scale(${1 - a * 0.055})`;
       card.style.opacity = a > 3 ? 0 : 1 - a * 0.15;
       card.style.zIndex = 20 - a;
       card.classList.toggle('is-center', o === 0);
