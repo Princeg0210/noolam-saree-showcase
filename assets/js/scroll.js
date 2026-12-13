@@ -64,8 +64,8 @@
   /* ---------- 2. staggered section entries ---------- */
   const groupSel = [
     '.section .wrap', '.sec-head', '.arch-grid', '.look-stage', '.look-panel',
-    '.silk-grid', '.rail-shell', '.rack-foot', '.film-inner', '.reels-stage',
-    '.bridal-stage', '.bridal-info', '.weave-left', '.weave-cards', '.foot-grid', '.cta-band'
+    '.silk-stage', '.silk-row', '.rail-shell', '.rack-foot', '.film-inner', '.reel-stage', '.reel-arc',
+    '.bridal-stage', '.bridal-arc', '.bridal-info', '.weave-left', '.weave-cards', '.foot-grid', '.cta-band'
   ].join(',');
   const groups = Array.from(document.querySelectorAll(groupSel));
   const revealIO = new IntersectionObserver(entries => {
@@ -75,13 +75,25 @@
       revealIO.unobserve(en.target);
     });
   }, { threshold: 0.05, rootMargin: '0px 0px -8% 0px' });
-  groups.forEach(g => { g.classList.add('rv'); revealIO.observe(g); });
+  const groupSet = new Set(groups);
+  groups.forEach(g => {
+    g.classList.add('rv');
+    Array.from(g.children).forEach(ch => {
+      /* a nested group animates itself, and the rail staggers per saree */
+      if (groupSet.has(ch) || Array.from(ch.children || []).some(c => groupSet.has(c) || c.classList.contains('rail-item'))) return;
+      ch.classList.add('rvs');
+      const media = ch.querySelector('img, picture, video, svg.img, .garment, .look-img');
+      ch.style.setProperty('--rv-s', media ? '.75' : '.94');
+    });
+    revealIO.observe(g);
+  });
 
   /* ---------- 3. parallax registry ---------- */
   const items = [];
   const add = (el, f, mode = 'y') => { if (el) items.push({ el, f, mode }); };
 
-  document.querySelectorAll('[data-par]').forEach(el => add(el, parseFloat(el.dataset.par) || 0));
+  const DAMP = 0.5; /* the zoom leads, parallax is seasoning */
+document.querySelectorAll('[data-par]').forEach(el => add(el, (parseFloat(el.dataset.par) || 0) * DAMP));
 
   const railItems = Array.from(document.querySelectorAll('.rail-item'));
   railItems.forEach((el, i) => {
@@ -100,11 +112,11 @@
     rio.observe(railShell);
   }
 
-  document.querySelectorAll('.bridal-card').forEach((el, i) => add(el, i % 2 ? 0.13 : -0.11, 'var'));
+  document.querySelectorAll('.bridal-card').forEach((el, i) => add(el, i % 2 ? 0.065 : -0.055, 'var'));
   const lookStage = document.querySelector('.look-stage');
-  if (lookStage) add(lookStage, 0.03, 'scale');
+  if (lookStage) add(lookStage, 0.012, 'scale');
   const bridalArc = document.querySelector('.bridal-arc');
-  if (bridalArc) add(bridalArc, 0.022, 'scale');
+  if (bridalArc) add(bridalArc, 0.01, 'scale');
 
   /* ---------- 4. nav behaviour ---------- */
   const shell = document.querySelector('.nav-shell');
@@ -157,7 +169,7 @@
       if (heroCopy && hero) {
         const h = hero.offsetHeight || 1;
         const p = clamp(y / (h * 0.75), 0, 1);
-        heroCopy.style.setProperty('--py', (-y * 0.16).toFixed(1) + 'px');
+        heroCopy.style.setProperty('--py', (-y * 0.07).toFixed(1) + 'px');
         heroCopy.style.setProperty('--po', (1 - p * 1.05).toFixed(3));
       }
     }

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+  <defs>
+    <filter id="soft" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <filter id="softer" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter>
+  </defs>
+  <!-- soft trailing wisps above the leading edge, so the silk reads as cloth not a wipe -->
+  <path d="M0,4.5 C10,-1.5 20,5.5 32,3.5 C44,1.5 54,-4 66,-.5 C78,3 90,6 100,1 L100,100 L0,100 Z"
+        fill="#fff" fill-opacity=".22" filter="url(#softer)"/>
+  <path d="M0,8.5 C10,2 20,9 32,7 C44,5 54,-.5 66,3 C78,6.5 90,9.5 100,4.5 L100,100 L0,100 Z"
+        fill="#fff" fill-opacity=".45" filter="url(#soft)"/>
+  <!-- main fabric edge -->
+  <path d="M0,12.5 C9,5.5 19,13 31,11 C43,9 53,3.5 65,7 C77,10.5 89,14 100,8.5 L100,100 L0,100 Z"
+        fill="#fff" filter="url(#soft)"/>
+</svg>
