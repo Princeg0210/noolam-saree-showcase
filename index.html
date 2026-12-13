@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NOOLAM · Kanchipuram Silk</title>
+<meta name="description" content="NOOLAM — Kanchipuram silk sarees, zari borders and bridal drapes. A heritage showroom, rebuilt as a web experience." />
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234a1114'/%3E%3Cpath d='M16 7c3 3 4.5 6 4.5 9a4.5 4.5 0 0 1-9 0c0-3 1.5-6 4.5-9z' fill='%23d8b25c'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- shared svg defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="archClip" clipPathUnits="objectBoundingBox">
+      <path d="M .5 .02 C .5 .02 .585 .12 .612 .186 L .612 .25 L .70 .25 L .70 .3125 L .79 .3125 L .79 1 L .21 1 L .21 .3125 L .30 .3125 L .30 .25 L .388 .25 L .388 .186 C .415 .12 .5 .02 .5 .02 Z" />
+    </clipPath>
+    <clipPath id="archTopClip" clipPathUnits="objectBoundingBox">
+      <path d="M .5 .5 C .5 .5 1 .58 1 .78 L 1 1 L 0 1 L 0 .78 C 0 .58 .5 .5 .5 .5 Z" />
+    </clipPath>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2s-7.6-4.6-7.6-9.4A4.4 4.4 0 0 1 12 8.2a4.4 4.4 0 0 1 7.6 2.6c0 4.8-7.6 9.4-7.6 9.4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.2 8V6.6a2.8 2.8 0 0 1 5.6 0V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3l4-3.5v12l-4-3.5H4v-5Z" fill="currentColor"/><path d="M15 8.5a5 5 0 0 1 0 7M17.6 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3l4-3.5v12l-4-3.5H4v-5Z" fill="currentColor"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-hanger" viewBox="0 0 120 44"><path d="M60 6c3.6 0 6.4 2.4 6.4 5.6 0 3.6-3.2 4.4-6.4 6.4L18 34.5c-4.6 2.6-4 8.5 2.6 8.5h78.8c6.6 0 7.2-5.9 2.6-8.5L60 18c-3.2-2-6.4-2.8-6.4-6.4C53.6 8.4 56.4 6 60 6Z" fill="none" stroke="#8a5a35" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-lotus" viewBox="0 0 40 30"><path d="M20 27c-6 0-11-4-11-4s3-6 11-6 11 6 11 6-5 4-11 4Z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M20 17c-4.6 0-8-3.4-8-3.4S15.4 7 20 7s8 6.6 8 6.6-3.4 3.4-8 3.4Z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M20 7c-2.4 0-4-2-4-2s1.6-4 4-4 4 4 4 4-1.6 2-4 2Z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M4 26c4-1 8 1 8 1M36 26c-4-1-8 1-8 1" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<div class="nav-shell">
+  <nav class="nav" id="nav">
+    <a class="brand" href="#home" aria-label="NOOLAM home">
+      <svg class="brand-mark" viewBox="0 0 40 30"><use href="#i-lotus"/></svg>
+      <span class="brand-word">NOOLAM</span>
+      <span class="brand-sub">Kanchipuram Silk</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link is-active">Home</a>
+      <a href="#try" class="nav-link">Try the Look</a>
+      <a href="#pick" class="nav-link">Pick a Silk</a>
+      <a href="#rack" class="nav-link">The Rack</a>
+      <a href="#muse" class="nav-link">The Muse</a>
+      <a href="#bridal" class="nav-link">Bridal</a>
+      <a href="#weave" class="nav-link">The Weave</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="wishBtn" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24"><use href="#i-heart"/></svg>
+        <span class="badge" id="wishCount">0</span>
+      </button>
+      <button class="icon-btn" id="bagBtn" aria-label="Bag">
+        <svg viewBox="0 0 24 24"><use href="#i-bag"/></svg>
+        <span class="badge" id="bagCount">0</span>
+      </button>
+      <a class="btn-store" href="#weave">Visit the Store <span class="arrow-dot"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </nav>
+</div>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-media"><img src="assets/img/hero-showroom.jpg" alt="NOOLAM saree showroom" /></div>
+  <div class="hero-veil"></div>
+  <div class="hero-inner">
+    <span class="eyebrow-pill"><i class="dot"></i>Kanchipuram · Pure Zari · Handwoven Silk</span>
+    <h1 class="hero-title">Woven for the Divine.</h1>
+    <p class="hero-copy">NOOLAM brings the temple looms of Kanchipuram home: Kanjivaram silk in heritage colours, bordered in real zari and finished by hand.</p>
+    <div class="hero-cta">
+      <a class="btn btn-maroon" href="#try">Try the Look <span class="arrow-dot light"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+      <a class="btn btn-white" href="#rack">Browse the Rack <span class="arrow-dot maroon"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARCHIVE / SIX MOODS ============ -->
+<section class="section archive" id="archive">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-head-left">
+        <span class="kicker"><i></i>The NOOLAM Archive</span>
+        <h2 class="h2">Six Moods. <span class="grad">Timeless Drapes</span></h2>
+      </div>
+      <p class="sec-head-note">Woven by hand, worn for a lifetime. Six silk stories, from quiet mornings to festive evenings.</p>
+    </div>
+    <div class="arch-grid" id="archGrid"></div>
+  </div>
+</section>
+
+<!-- ============ TRY THE LOOK ============ -->
+<section class="section look" id="try">
+  <div class="look-grid">
+    <div class="look-main">
+      <span class="kicker"><i></i>Styled head to toe</span>
+      <h2 class="h2">Try the <span class="grad-flat">Look.</span></h2>
+      <p class="look-sub">Eight looks, styled head to toe. Tap a look to see the pieces.</p>
+
+      <div class="look-stage">
+        <button class="edge-arrow left" id="lookPrev" aria-label="Previous look"><svg viewBox="0 0 24 24"><use href="#i-left"/></svg></button>
+        <div class="look-track" id="lookTrack"></div>
+        <button class="edge-arrow right" id="lookNext" aria-label="Next look"><svg viewBox="0 0 24 24"><use href="#i-right"/></svg></button>
+      </div>
+
+      <div class="look-foot">
+        <div class="look-counter" id="lookCounter">1 of 8 · Ivory Elephant</div>
+        <div class="look-hint"><i></i>Scroll or drag</div>
+      </div>
+    </div>
+
+    <aside class="look-panel">
+      <div class="panel-head">In this look</div>
+      <div class="panel-list" id="lookPieces"></div>
+      <div class="panel-foot">
+        <div class="panel-total">
+          <div>
+            <div class="total-label">Complete the look</div>
+            <div class="total-sub">Bundle all <span id="pieceCount">6</span> pieces · save 10%</div>
+          </div>
+          <div class="total-price"><s id="lookStrike">₹0</s><b id="lookBundle">₹0</b></div>
+        </div>
+        <div class="panel-cta">
+          <button class="btn btn-maroon wide" id="addLook">Add full look to bag <span class="bag-chip"><svg viewBox="0 0 24 24"><use href="#i-bag"/></svg></span></button>
+          <button class="heart-circle" id="lookHeart" aria-label="Save look"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ PICK A SILK ============ -->
+<section class="section pick" id="pick">
+  <div class="wrap">
+    <div class="pick-head">
+      <h2 class="h2">Pick a <span class="grad-flat">Silk</span></h2>
+      <p class="pick-hint">Tilt a card, press it, poke the silk. Hit <span class="plus-chip"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span> to drop a saree into your bag.</p>
+    </div>
+  </div>
+  <div class="silk-stage" id="silkStage">
+    <div class="silk-row" id="silkRow"></div>
+  </div>
+</section>
+
+<!-- ============ THE RACK ============ -->
+<section class="section rack" id="rack">
+  <div class="wrap">
+    <span class="kicker center"><i></i>The collection</span>
+    <h2 class="h2 center">Every silk, <span class="grad-r">on the rail.</span></h2>
+    <div class="chips" id="rackChips"></div>
+    <div class="rail-shell">
+      <div class="rail-rod"><i class="cap left"></i><i class="cap right"></i></div>
+      <div class="rail-items" id="railItems"></div>
+      <div class="rail-label" id="railLabel"><span class="rl-name"></span><span class="rl-price"></span></div>
+    </div>
+    <div class="rack-foot">
+      <span id="rackCount">Explore the collection · 25 pieces</span>
+      <span>AI-generated studio imagery · demo collection</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MUSE FILM ============ -->
+<section class="section film" id="muse">
+  <div class="film-col left" id="filmColL"></div>
+  <div class="film-col right" id="filmColR"></div>
+  <div class="film-inner">
+    <span class="kicker center"><i></i>The muse film</span>
+    <h2 class="h2 center">Feel the <span class="grad-r">drape</span></h2>
+    <div class="film-frame">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <video id="filmVideo" class="film-video" playsinline muted loop preload="metadata" poster="assets/img/film-poster.jpg">
+        <source src="assets/video/film.mp4" type="video/mp4" />
+      </video>
+      <button class="sound-pill" id="filmSound"><svg viewBox="0 0 24 24"><use href="#i-mute"/></svg><span>Sound off</span></button>
+      <button class="film-play" id="filmPlay" aria-label="Play film"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
+    </div>
+    <a class="btn btn-maroon film-cta" href="#rack">Purchase the Collection <span class="arrow-dot light"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+  </div>
+</section>
+
+<!-- ============ MUSE REELS ============ -->
+<section class="section reels" id="reels">
+  <div class="wrap">
+    <div class="reels-head">
+      <div>
+        <span class="kicker"><i></i>The muse reels</span>
+        <h2 class="h2">Silk, <span class="grad-r">in motion.</span></h2>
+      </div>
+      <div class="reels-right">
+        <p class="reels-note">Five drapes filmed the way they are lived in — lamp rooms, temple lanes, a morning by the sea. Tap the centre reel to watch it full screen, with sound.</p>
+        <div class="reel-controls">
+          <button class="round-btn" id="reelPrev" aria-label="Previous reel"><svg viewBox="0 0 24 24"><use href="#i-left"/></svg></button>
+          <button class="round-btn dark" id="reelToggle" aria-label="Pause"><svg viewBox="0 0 24 24"><use href="#i-pause"/></svg></button>
+          <button class="round-btn" id="reelNext" aria-label="Next reel"><svg viewBox="0 0 24 24"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="reel-stage" id="reelStage"><div class="reel-arc" id="reelArc"></div></div>
+</section>
+
+<!-- ============ BRIDAL ============ -->
+<section class="section bridal" id="bridal">
+  <div class="wrap">
+    <span class="kicker center"><i></i>For the muhurtham and every vow after</span>
+    <h2 class="h2 center">The Bridal <span class="grad-flat">Collection</span></h2>
+  </div>
+  <div class="bridal-stage" id="bridalStage"><div class="bridal-arc" id="bridalArc"></div></div>
+  <div class="bridal-info">
+    <h3 id="bridalName">Manjal Kalyanam Pattu</h3>
+    <p id="bridalMeta">Pattu · Red-gold pallu</p>
+    <div class="bridal-price" id="bridalPrice">₹27,300</div>
+    <div class="bridal-cta">
+      <button class="round-btn" id="bridalPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><use href="#i-left"/></svg></button>
+      <button class="btn btn-maroon" id="bridalAdd">Add to cart</button>
+      <button class="heart-circle" id="bridalHeart" aria-label="Save"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+      <button class="round-btn" id="bridalNext" aria-label="Next"><svg viewBox="0 0 24 24"><use href="#i-right"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE WEAVE ============ -->
+<section class="section weave" id="weave">
+  <div class="wrap weave-grid">
+    <div class="weave-left">
+      <span class="kicker"><i></i>The weave</span>
+      <h2 class="h2">Three hands,<br />one saree.</h2>
+      <p class="weave-copy">A Kanjivaram passes through three rooms before it reaches the rail. The dyer sets the colour, the weaver throws the shuttle, and the zari hand finishes the border. NOOLAM works with a small cluster of looms in Kanchipuram, and every piece on this page carries the name of its motif.</p>
+      <a class="btn btn-outline" href="#rack">See the full rack <span class="arrow-dot maroon"><svg viewBox="0 0 24 24"><use href="#i-arrow"/></svg></span></a>
+    </div>
+    <div class="weave-cards">
+      <article><span>01</span><h4>The dye</h4><p>Mulberry silk is dyed in small lots so the body and the border can sit in different moods.</p></article>
+      <article><span>02</span><h4>The loom</h4><p>Body and pallu are woven as one, which is why a real Kanjivaram never needs a join.</p></article>
+      <article><span>03</span><h4>The zari</h4><p>Silver-core thread, gilded and beaten flat, runs the temple border and the korvai line.</p></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <svg class="brand-mark" viewBox="0 0 40 30"><use href="#i-lotus"/></svg>
+      <div class="brand-word">NOOLAM</div>
+      <div class="brand-sub">Kanchipuram Silk</div>
+      <p class="foot-note">A showroom for temple-loom silks. Built as a design study — every product image here is generated, and no real order is taken.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Shop</h5>
+      <a href="#rack">Silk sarees</a><a href="#rack">Half sarees</a><a href="#rack">Blouses</a><a href="#bridal">Bridal</a>
+    </div>
+    <div class="foot-col">
+      <h5>The house</h5>
+      <a href="#weave">The weave</a><a href="#muse">Muse film</a><a href="#reels">Reels</a><a href="#archive">Archive</a>
+    </div>
+    <div class="foot-col">
+      <h5>Visit</h5>
+      <p>No. 14, Temple Street<br />Kanchipuram 631502<br />Tamil Nadu, India</p>
+      <p>Mon – Sat · 10am – 8pm</p>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <span>© 2026 NOOLAM · design study</span>
+    <span>Imagery generated for this project · type set in Inter &amp; Anton</span>
+  </div>
+</footer>
+
+<!-- ============ FIXED TICKER ============ -->
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+<div class="brand-badge" aria-hidden="true">N</div>
+
+<!-- ============ RACK DETAIL ============ -->
+<div class="detail" id="detail" aria-hidden="true">
+  <button class="detail-close" id="detailClose">CLOSE <span>×</span></button>
+  <button class="detail-arrow prev" id="detailPrev" aria-label="Previous piece"><svg viewBox="0 0 24 24"><use href="#i-left"/></svg></button>
+  <button class="detail-arrow next" id="detailNext" aria-label="Next piece"><svg viewBox="0 0 24 24"><use href="#i-right"/></svg></button>
+  <div class="detail-stage">
+    <div class="detail-piece">
+      <svg class="detail-hanger" viewBox="0 0 120 44"><use href="#i-hanger"/></svg>
+      <img id="detailImg" alt="" />
+    </div>
+    <div class="detail-meta">
+      <h3 id="detailName"></h3>
+      <p id="detailPrice"></p>
+      <div class="view-toggle">
+        <button class="active" data-view="front">Front</button>
+        <button data-view="back">Back</button>
+      </div>
+      <div class="sizes" id="detailSizes"></div>
+      <div class="detail-actions">
+        <button class="btn btn-soft" id="detailSelect">Select a size</button>
+        <button class="heart-circle" id="detailHeart" aria-label="Save piece"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+      </div>
+      <button class="link-underline" id="detailAvail">See availability</button>
+      <p class="avail-note" id="availNote"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DRAWERS ============ -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="bagDrawer" aria-hidden="true">
+  <header><h4>Your bag</h4><button class="drawer-close" data-close="bagDrawer">×</button></header>
+  <div class="drawer-body" id="bagItems"></div>
+  <footer>
+    <div class="drawer-total"><span>Subtotal</span><b id="bagTotal">₹0</b></div>
+    <button class="btn btn-maroon wide" id="checkoutBtn">Proceed to checkout</button>
+    <p class="drawer-note" id="checkoutNote">This is a design demo — no payment is taken and no order is placed.</p>
+  </footer>
+</aside>
+<aside class="drawer" id="wishDrawer" aria-hidden="true">
+  <header><h4>Saved pieces</h4><button class="drawer-close" data-close="wishDrawer">×</button></header>
+  <div class="drawer-body" id="wishItems"></div>
+  <footer><p class="drawer-note">Saved on this device. Tap the heart again to remove a piece.</p></footer>
+</aside>
+
+<!-- ============ REEL MODAL ============ -->
+<div class="reel-modal" id="reelModal" aria-hidden="true">
+  <button class="reel-close" id="reelClose">Close ×</button>
+  <div class="reel-modal-body">
+    <video id="reelVideo" playsinline controls preload="none"></video>
+    <div class="reel-modal-meta"><span id="reelModalFabric"></span><h4 id="reelModalTitle"></h4><p id="reelModalPlace"></p></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
